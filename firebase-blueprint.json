@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public institutional identity, theme tokens, social links, assistant configuration, and homepage section ordering for Edi Carlos Fragoso.",
+      "type": "object",
+      "properties": {
+        "brokerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "creci": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "headline": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "subheadline": { "type": "string", "maxLength": 400 },
+        "aboutTitle": { "type": "string", "maxLength": 180 },
+        "aboutText": { "type": "string", "maxLength": 3000 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "brokerPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "whatsappNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "whatsappDisplay": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "facebookUrl": { "type": "string", "maxLength": 500 },
+        "youtubeUrl": { "type": "string", "maxLength": 500 },
+        "emailPublic": { "type": "string", "maxLength": 160 },
+        "addressPublic": { "type": "string", "maxLength": 240 },
+        "regionLabel": { "type": "string", "maxLength": 120 },
+        "primaryColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "assistantName": { "type": "string", "maxLength": 60 },
+        "assistantRole": { "type": "string", "maxLength": 80 },
+        "assistantAvatarUrl": { "type": "string", "maxLength": 1000 },
+        "assistantGreeting": { "type": "string", "maxLength": 500 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 260 },
+        "sectionsOrder": { "type": "array" },
+        "sectionsVisible": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brokerName", "creci", "whatsappNumber", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate listing published on the public showcase and individual property route.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 220 },
+        "description": { "type": "string", "maxLength": 8000 },
+        "price": { "type": "number" },
+        "priceFormatted": { "type": "string", "maxLength": 60 },
+        "type": { "type": "string", "enum": ["Casa", "Apartamento", "Cobertura", "Terreno", "Comercial", "Chácara / Área Rural"] },
+        "purpose": { "type": "string", "enum": ["Venda", "Investimento", "Lançamento"] },
+        "status": { "type": "string", "enum": ["Disponível", "Lançamento", "Reservado", "Vendido", "Oportunidade"] },
+        "featured": { "type": "boolean" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "region": { "type": "string", "maxLength": 120 },
+        "areaTotal": { "type": "number" },
+        "areaBuilt": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "suites": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "parkingSpaces": { "type": "number" },
+        "features": { "type": "array" },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "gallery": { "type": "array" },
+        "floorPlans": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "yieldEstimate": { "type": "string", "maxLength": 80 },
+        "deliveryDate": { "type": "string", "maxLength": 60 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 260 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "type", "purpose", "status", "city", "createdAt", "updatedAt"]
+    },
+    "LandingPage": {
+      "title": "LandingPage",
+      "description": "Custom marketing landing page generated for a specific property with selectable architectural theme.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "propertyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "template": { "type": "string", "enum": ["luxo", "moderno", "lancamento", "familiar", "investimento", "comercial"] },
+        "published": { "type": "boolean" },
+        "headline": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "subheadline": { "type": "string", "maxLength": 400 },
+        "heroCtaText": { "type": "string", "maxLength": 80 },
+        "storySectionTitle": { "type": "string", "maxLength": 160 },
+        "storySectionBody": { "type": "string", "maxLength": 4000 },
+        "highlights": { "type": "array" },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "gallery": { "type": "array" },
+        "ogTitle": { "type": "string", "maxLength": 120 },
+        "ogDescription": { "type": "string", "maxLength": 260 },
+        "ogImage": { "type": "string", "maxLength": 1000 },
+        "whatsappMessage": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "propertyId", "template", "published", "headline", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Private buyer/investor inquiry captured from public forms with LGPD consent.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "whatsapp": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 160 },
+        "investmentRange": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "source": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Novo", "Em Atendimento", "Visita Agendada", "Proposta", "Concluído", "Arquivado"] },
+        "lgpdConsent": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "whatsapp", "lgpdConsent", "status", "source", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Client testimonial published on the homepage.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "clientRole": { "type": "string", "maxLength": 100 },
+        "neighborhoodOrCity": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "outcomeMetric": { "type": "string", "maxLength": 120 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "quote", "active", "createdAt", "updatedAt"]
+    },
+    "RegionCard": {
+      "title": "RegionCard",
+      "description": "Coverage region in Cacador and surrounding Santa Catarina municipalities.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 800 },
+        "highlights": { "type": "array" },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "city", "active", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Firebase Auth UID granted administrative privileges.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site configuration and broker identity."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Published and draft real estate listings."
+    },
+    "/landing_pages/{landingPageId}": {
+      "schema": { "$ref": "#/entities/LandingPage" },
+      "description": "Property-specific marketing landing pages."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Private buyer/investor inquiry leads (PII protected)."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Client testimonials."
+    },
+    "/regions/{regionId}": {
+      "schema": { "$ref": "#/entities/RegionCard" },
+      "description": "Coverage regions in Cacador and surrounding area."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin registry."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Edi Carlos Fragoso — Corretor de Imóveis | Caçador e Região",
+  "description": "Site institucional imobiliário de alto padrão de Edi Carlos Fragoso (CRECI-SC 69137-F). Oportunidades exclusivas de compra, venda e investimento em imóveis em Caçador e região.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
